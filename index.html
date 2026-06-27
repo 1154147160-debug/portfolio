@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>秦静 · 视觉设计作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1410;
+  --bg-alt: #231d18;
+  --bg-card: #2a221d;
+  --text: #ece4d9;
+  --text-muted: #9a8c80;
+  --accent: #ff6b4a;
+  --accent-hover: #ff8566;
+  --accent-subtle: rgba(255,107,74,0.08);
+  --border: rgba(236,228,217,0.08);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-cn: 'Noto Serif SC', serif;
+  --max-width: 1200px;
+  --nav-height: 72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:600;line-height:1.2}
+.section-label{font-family:var(--font-mono);font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1.5rem}
+.section-sub{font-size:1.05rem;color:var(--text-muted);max-width:540px;line-height:1.8}
+
+.noise{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px 256px}
+#spotlight{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;pointer-events:none;background:radial-gradient(500px circle at var(--mx,-200px) var(--my,-200px),rgba(255,200,150,0.08) 0%,rgba(255,180,130,0.03) 40%,transparent 70%)}
+@media(max-width:700px){#spotlight{display:none}}
+.grain-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(255,107,74,0.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 20% 80%,rgba(255,107,74,0.03) 0%,transparent 50%),radial-gradient(ellipse 40% 30% at 90% 40%,rgba(200,180,150,0.03) 0%,transparent 50%),var(--bg)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);background:rgba(26,20,16,0.85);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--border);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1)}
+nav.hidden{transform:translateY(-100%)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-serif);font-size:1.25rem;font-weight:600;letter-spacing:-0.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;font-size:0.875rem;font-weight:500;color:var(--text-muted)}
+.nav-links a{position:relative;transition:color 0.3s;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:width 0.3s cubic-bezier(0.4,0,0.2,1)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--accent)}
+.nav-links a.active::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:24px;height:1.5px;background:var(--text);transition:all 0.3s;border-radius:2px}
+.nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+
+.section{max-width:var(--max-width);margin:0 auto;padding:6rem 2rem}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-height);position:relative}
+.hero-content{max-width:900px}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);margin-bottom:2rem;padding:0.5rem 1rem;border:1px solid var(--accent-subtle);border-radius:100px;background:var(--accent-subtle)}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-title{font-size:clamp(2.8rem,8vw,6rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1rem}
+.hero-title .cn{font-family:var(--font-cn);font-size:clamp(1.8rem,4vw,3rem);font-weight:400;display:block;letter-spacing:0.08em;margin-top:0.25rem}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:1.15rem;color:var(--text-muted);max-width:560px;line-height:1.8;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.875rem 2rem;border-radius:100px;font-size:0.9rem;font-weight:500;font-family:var(--font-sans);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#1a1410}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,74,0.25)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--text-muted);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:3rem;left:2rem;display:flex;align-items:center;gap:0.75rem;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)}
+.hero-scroll-line{width:40px;height:1px;background:var(--border);position:relative;overflow:hidden}
+.hero-scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);animation:scroll-line 2s ease-in-out infinite}
+@keyframes scroll-line{0%{left:-100%}100%{left:200%}}
+.awards-strip{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem}
+.award-badge{padding:0.4rem 0.9rem;border:1px solid var(--border);border-radius:100px;font-size:0.72rem;color:var(--text-muted);background:var(--bg-card);transition:all 0.3s}
+.award-badge:hover{border-color:var(--accent);color:var(--text)}
+
+.sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.sub-card{padding:1.5rem;border:1px solid var(--border);border-radius:var(--radius-sm);text-align:center;transition:all 0.3s}
+.sub-card:hover{background:var(--bg-card);border-color:transparent}
+.sub-card h4{font-family:var(--font-sans);font-size:0.9rem;margin-bottom:0.25rem}
+.sub-card p{font-size:0.75rem;color:var(--text-muted)}
+
+/* ===== ACCORDION ===== */
+.accordion-section{border-bottom:1px solid var(--border)}
+.accordion-header{
+  padding:2rem 2rem;
+  max-width:var(--max-width);
+  margin:0 auto;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+  transition:background 0.3s;
+  user-select:none;
+  position:relative;
+}
+.accordion-header:hover{background:rgba(255,255,255,0.02)}
+.accordion-header-left{}
+.accordion-header .section-label{margin-bottom:0.25rem}
+.accordion-header h2{margin-bottom:0;font-size:clamp(1.2rem,3vw,2rem)}
+.accordion-header p{font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem}
+.accordion-icon{
+  font-family:var(--font-serif);
+  font-size:1.5rem;
+  color:var(--accent);
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  flex-shrink:0;
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--accent-subtle);
+  border-radius:50%;
+}
+.accordion-header.open .accordion-icon{transform:rotate(45deg)}
+.accordion-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.accordion-body-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 2rem 4rem 2rem;
+}
+
+.project-block{margin-bottom:3rem}
+.project-block:last-child{margin-bottom:0}
+.project-block-header{margin-bottom:1.5rem}
+.project-block-header h3{font-size:1.25rem;margin-bottom:0.25rem}
+.project-block-header .brand{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+.project-block-header p{font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;max-width:500px}
+
+.img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.img-grid .full{grid-column:span 2}
+.img-card{border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-card);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;align-items:center;justify-content:center}
+.img-card:hover{transform:scale(0.98)}
+.img-card img{width:100%;height:auto;display:block}
+
+#contact{background:var(--bg-alt)}
+.contact-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.contact-info h3{font-size:1.5rem;margin-bottom:1.5rem}
+.contact-info p{color:var(--text-muted);font-size:0.95rem;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted);transition:color 0.3s;padding:0.5rem 0}
+.contact-link:hover{color:var(--accent)}
+.contact-link-icon{width:40px;height:40px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.form-group{display:flex;flex-direction:column;gap:0.375rem}
+.form-group label{font-size:0.75rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted)}
+.form-group input,.form-group textarea{padding:0.875rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-family:var(--font-sans);font-size:0.9rem;transition:border-color 0.3s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:120px}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.8rem;color:var(--text-muted)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1),transform 0.8s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+@media(max-width:900px){
+  .contact-content{grid-template-columns:1fr;gap:2.5rem}
+  .sub-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .nav-links{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,20,16,0.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;font-size:1.25rem;opacity:0;pointer-events:none;transition:opacity 0.4s;z-index:-1}
+  .nav-links.open{opacity:1;pointer-events:all}
+  .nav-toggle{display:flex}
+  .img-grid{grid-template-columns:1fr}
+  .img-grid .full{grid-column:span 1}
+  .sub-grid{grid-template-columns:1fr}
+  .hero-scroll{display:none}
+  .section{padding:4rem 1.5rem}
+  .accordion-header{padding:1.5rem}
+  .accordion-body-inner{padding:0 1.5rem 3rem 1.5rem}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(10,8,6,0.92);
+  display: none; align-items: center; justify-content: center;
+  cursor: zoom-out;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#lightbox.open { display: flex; }
+#lightbox img {
+  max-width: 92vw; max-height: 92vh;
+  object-fit: contain; border-radius: 4px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+  cursor: default;
+  animation: lb-fadein 0.3s ease-out;
+}
+@keyframes lb-fadein { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+#lb-close {
+  position: fixed; top: 24px; right: 28px;
+  font-size: 2rem; color: rgba(255,255,255,0.6);
+  cursor: pointer; transition: color 0.3s;
+  z-index: 10; line-height: 1;
+}
+#lb-close:hover { color: #fff; }
+#lb-prev, #lb-next {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  font-size: 1.8rem; color: rgba(255,255,255,0.5);
+  cursor: pointer; padding: 20px 16px;
+  transition: all 0.3s; z-index: 10;
+  border-radius: 8px;
+}
+#lb-prev:hover, #lb-next:hover { color: #fff; background: rgba(255,255,255,0.06); }
+#lb-prev { left: 16px; }
+#lb-next { right: 16px; }
+@media (max-width:700px) {
+  #lb-prev { left: 4px; font-size:1.2rem; }
+  #lb-next { right: 4px; font-size:1.2rem; }
+}
+
+/* Annotations */
+.annot-btn {
+  position: absolute; top: 8px; right: 8px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); border: none;
+  color: rgba(255,255,255,0.7); font-size: 0.75rem;
+  cursor: pointer; opacity: 0;
+  transition: all 0.3s; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.img-card:hover .annot-btn { opacity: 1; }
+.annot-btn.has-note { 
+  background: var(--accent); color: #1a1410; opacity: 1;
+  box-shadow: 0 0 0 2px rgba(255,107,74,0.3);
+}
+.annot-box {
+  display: none; position: absolute;
+  top: 40px; right: 8px; z-index: 10;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  min-width: 220px; max-width: 280px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.annot-box.open { display: block; }
+.annot-box textarea {
+  width: 100%; min-height: 60px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.5rem;
+  font-size: 0.75rem; font-family: var(--font-sans);
+  resize: vertical; outline: none;
+}
+.annot-box textarea:focus { border-color: var(--accent); }
+.annot-box .annot-save {
+  margin-top: 0.375rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--accent); color: #1a1410;
+  border: none; border-radius: 4px;
+  font-size: 0.65rem; cursor: pointer; font-weight: 600;
+}
+.annot-box .annot-save:hover { background: var(--accent-hover); }
+.annot-box .annot-del {
+  margin-top: 0.375rem; margin-left: 0.375rem;
+  padding: 0.3rem 0.5rem;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 0.65rem; cursor: pointer;
+}
+.img-card { position: relative; }
+
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div id="spotlight"></div>
+<div class="grain-bg"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo" onclick="closeAll()">Jing Qin<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" onclick="closeNav()">Home</a></li>
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a onclick="closeNav();toggleAccordion('brand')">Brand</a></li>
+      <li><a onclick="closeNav();toggleAccordion('online')">Online</a></li>
+      <li><a onclick="closeNav();toggleAccordion('illustration')">Illustration</a></li>
+      <li><a onclick="closeNav();toggleAccordion('book')">Book</a></li>
+      <li><a onclick="closeNav();toggleAccordion('other')">Other</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="hero-content">
+      <div class="hero-tag reveal">Open for projects · 2026</div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        Visual<br>Story<em>teller</em>
+        <span class="cn">秦静 · 视觉设计</span>
+      </h1>
+      <p class="hero-desc reveal reveal-delay-2">
+        品牌识别 · 线上运营视觉 · 插画与印刷工艺 · 书籍与字体设计
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a onclick="toggleAccordion('brand')" class="btn btn-primary" style="cursor:pointer">View Portfolio →</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="awards-strip reveal reveal-delay-3">
+        <span class="award-badge">第十一届上海美术大展 入展 2021</span>
+        <span class="award-badge">第十九届山西设计奖 一等奖 2022</span>
+        <span class="award-badge">中国包装创意设计大赛 三等奖 2021</span>
+        <span class="award-badge">新青年杯全球青年创意奖 二等奖 2021</span>
+      </div>
+    </div>
+    <div class="hero-scroll reveal">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" style="background:var(--bg-alt);">
+  <div class="section">
+    <span class="section-label reveal">About</span>
+    <h2 class="section-title reveal reveal-delay-1">Design with<br>intention</h2>
+    <div class="contact-content" style="margin-top:2rem;">
+      <div class="reveal reveal-delay-2">
+        <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.2rem;line-height:1.8;">
+          视觉设计硕士，毕业于上海师范大学。拥有多年品牌全案、线上运营、
+          插画及印刷工艺经验。服务过伟驰集团、兰蔻、宝格丽、携程等品牌。
+        </p>
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.8;">
+          擅长将文化内涵与商业需求结合，在品牌识别、包装、书籍、数字界面
+          等多元媒介中寻找一致的视觉语言。
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="sub-grid">
+          <div class="sub-card"><h4>品牌设计</h4><p>Corporate &amp; Park Branding</p></div>
+          <div class="sub-card"><h4>线上运营</h4><p>WeChat · E-commerce</p></div>
+          <div class="sub-card"><h4>插画印刷</h4><p>Illustration · Screen Print</p></div>
+          <div class="sub-card"><h4>书籍字体</h4><p>Book Layout · Font Design</p></div>
+          <div class="sub-card"><h4>C4D 设计</h4><p>3D Geometry · Rendering</p></div>
+          <div class="sub-card"><h4>VI 识别</h4><p>Logo · Standard System</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCORDION SECTIONS ===== -->
+
+<!-- BRAND -->
+<div class="accordion-section" id="acc-brand">
+  <div class="accordion-header" onclick="toggleAccordion('brand')">
+    <div class="accordion-header-left">
+      <div class="section-label">Part A</div>
+      <h2>Brand Design</h2>
+      <p>品牌设计 · 企业品牌升级 · 公园品牌 · 美丽街区旧改</p>
+    </div>
+    <div class="accordion-icon">+</div>
+  </div>
+  <div class="accordion-body" id="body-brand">
+    <div class="accordion-body-inner">
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">#1 · Weichi Group</span>
+          <h3>伟驰集团 · 主品牌升级及子公司矩阵</h3>
+          <p>企业品牌全面升级 — 标志优化、色彩体系、VI 应用、子公司品牌矩阵</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card full reveal reveal-delay-1"><img src="images/04_weichi_main.png" alt="伟驰集团主品牌" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/05_weichi_colors.png" alt="伟驰集团色彩体系" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/07_weichi_logo.png" alt="伟驰集团标志" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-1"><img src="images/06_weichi_mockup.png" alt="伟驰集团应用" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/wei_p009.png" alt="目录及封面内页" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/wei_p012.png" alt="子公司矩阵" loading="lazy"></div>
+        </div>
+        <div class="sub-grid" style="margin-top:1.5rem;">
+          <div class="sub-card"><h4>伟驰文旅集团</h4><p>Weichi Cultural Tourism</p></div>
+          <div class="sub-card"><h4>西太湖物业</h4><p>West Taihu Property</p></div>
+          <div class="sub-card"><h4>伟驰投资</h4><p>Weichi Investment</p></div>
+          <div class="sub-card"><h4>融驿家</h4><p>Rongyijia</p></div>
+          <div class="sub-card"><h4>湖湾城项管</h4><p>Huwan City PM</p></div>
+          <div class="sub-card"><h4>西太湖房地产 · 星湖荟</h4><p>Real Estate · Xinghuhui</p></div>
+        </div>
+      </div>
+
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">#2-1 · Yancheng Water Way</span>
+          <h3>淹城水之道 · 公园品牌跨界</h3>
+          <p>标准字设计、标识导视、星仔气模、双面导视 — 完整的公园品牌体系</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/water_brand.png" alt="淹城水之道品牌" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/water_font.png" alt="标准字设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/water_icons.png" alt="icon风格导视" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/water_sign.png" alt="管理性标识牌" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/water_culture.png" alt="文化向标识牌" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/ww_p019.png" alt="双面导视及公共设施" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">#2-2 · West Taihu International Camping Island</span>
+          <h3>西太湖国际露营岛 · 品牌跨界</h3>
+          <p>「两湖生趣」标准字 — 「西岛」logo — slogan/icon — 导视系统 — IP气模打卡装置</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/camp_brand.png" alt="露营岛品牌" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/camp_font.png" alt="露营岛标准字" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-3"><img src="images/camp_slogan.png" alt="slogan及标识组合" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/camp_icon.png" alt="icon风格" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/camp_p030.png" alt="导视总览" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/camp_p031.png" alt="设计细节" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/camp_p033.png" alt="宠物友好设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/camp_poster.png" alt="宣传海报" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/camp_demo.png" alt="线上运营demo" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">#3-1 · Xinghu Street</span>
+          <h3>星湖街 · 美丽街区改造项目</h3>
+          <p>武进区美丽街区改造 — 标识系统、图形体系、公共家具、艺术墙面</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/street_intro.png" alt="星湖街品牌跨界" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/street_identity.png" alt="标识内涵" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/street_graphics.png" alt="图形体系及色彩" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/xh_p041.png" alt="星湖街效果" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/xh_p043.png" alt="墙面及画面示意" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/31_street_furniture.png" alt="星湖街道具设施" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="project-block" style="margin-bottom:0;">
+        <div class="project-block-header reveal">
+          <span class="brand">#3-2 · Damiao Lane</span>
+          <h3>大庙弄 · 老城区旧改项目</h3>
+          <p>钟楼区旧改 — 标识系统、公共家具、文化节点、精神堡垒</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/damiao_toc.png" alt="大庙弄品牌跨界" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/damiao_standard.png" alt="标识规范" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-3"><img src="images/damiao_language.png" alt="设计语言及元素提取" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/damiao_icons.png" alt="Icon设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/damiao_signage.png" alt="导视系统总览" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/damiao_furniture.png" alt="公共家具设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/damiao_landmark.png" alt="精神堡垒" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/damiao_culture.png" alt="文化节点" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/damiao_web.png" alt="线上Web端" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-1"><img src="images/damiao_extra_57.png" alt="大庙弄设计细节" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-2"><img src="images/damiao_extra_58.png" alt="大庙弄设计细节" loading="lazy"></div>
+        </div>
+        <div class="sub-grid" style="margin-top:1.5rem;">
+          <div class="sub-card"><h4>标识规范</h4><p>Standard System</p></div>
+          <div class="sub-card"><h4>导视总览</h4><p>Wayfinding Overview</p></div>
+          <div class="sub-card"><h4>公共家具</h4><p>Street Furniture</p></div>
+          <div class="sub-card"><h4>精神堡垒</h4><p>Landmark Signage</p></div>
+          <div class="sub-card"><h4>文化节点</h4><p>Cultural Elements</p></div>
+          <div class="sub-card"><h4>线上 Web 端</h4><p>Web Design</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONLINE -->
+<div class="accordion-section" id="acc-online">
+  <div class="accordion-header" onclick="toggleAccordion('online')">
+    <div class="accordion-header-left">
+      <div class="section-label">Part B</div>
+      <h2>Online Operation</h2>
+      <p>线上运营设计 · 微信推文 · 小红书 · 电商物料 · 线下吊旗</p>
+    </div>
+    <div class="accordion-icon">+</div>
+  </div>
+  <div class="accordion-body" id="body-online">
+    <div class="accordion-body-inner">
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">VICHY · 薇姿药妆</span>
+          <h3>父亲节微信公众号推文 #1</h3>
+          <p>礼盒套餐促销视觉，彩带与礼盒搭配蓝色商务风格</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/ol_p061.png" alt="薇姿推文封面" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/35_vichy_1.png" alt="薇姿推文详情1" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/36_vichy_2.png" alt="薇姿推文详情2" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">BVLGARI · 宝格丽香氛</span>
+          <h3>公众号推文及线下吊旗设计 #2</h3>
+          <p>春季沐浴阳光主题，加入 GIF 动效 — 彩带缓慢进场、阳光洒过商品</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/ol_p064.png" alt="宝格丽动效图" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/37_bvlgari.png" alt="宝格丽推文展示" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/38_bvlgari_flag.png" alt="宝格丽线下吊旗" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">LANCÔME · 兰蔻</span>
+          <h3>菁纯面霜「五感」体验 &amp; Bear Brick 联名 #3</h3>
+          <p>小红书五感推文 + 抖音/微博全平台联名玩法视觉 demo</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/ol_p066.png" alt="兰蔻五感概念" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/39_lancome.png" alt="兰蔻五感推文" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/ol_p068.png" alt="兰蔻Bear Brick" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/40_lancome_bearbrick.png" alt="联名全平台demo" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block" style="margin-bottom:0;">
+        <div class="project-block-header reveal">
+          <span class="brand">CTRIP · 携程旅行</span>
+          <h3>携程视觉设计 #4</h3>
+          <p>微信推文 · 春日活动 · 联合会员 · 全平台图文规范</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/ol_p070.png" alt="携程微信推文" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/41_ctrip_1.png" alt="携程视觉设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/ol_p072.png" alt="携程春日活动" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/ol_p076.png" alt="携程联合会员" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ILLUSTRATION -->
+<div class="accordion-section" id="acc-illustration">
+  <div class="accordion-header" onclick="toggleAccordion('illustration')">
+    <div class="accordion-header-left">
+      <div class="section-label">Part C</div>
+      <h2>Illustration &amp; Printing</h2>
+      <p>插画设计与印刷工艺 · 书籍装帧 · 二十四节气 · 丝网热转</p>
+    </div>
+    <div class="accordion-icon">+</div>
+  </div>
+  <div class="accordion-body" id="body-illustration">
+    <div class="accordion-body-inner">
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">Book · Exhibition</span>
+          <h3>《大道之行》书籍设计 &amp; 礼盒结构展示</h3>
+          <p>以大道之行为主题的书籍设计 · 礼盒分装结构展示</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card full reveal reveal-delay-1"><img src="images/ci_p080.png" alt="大道之行书籍设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/44_book_award.png" alt="书籍获奖作品" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/45_giftbox.png" alt="礼盒分装展示" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/ci_p082.png" alt="礼盒细节" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">Exhibition · Dida</span>
+          <h3>《"嘀嗒"红色电波永不消逝》</h3>
+          <p>第十一届上海美术大展入展作品 · 红色文化与现代插画融合</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card full reveal"><img src="images/ci_p083.png" alt="嘀嗒作品展示" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-1"><img src="images/46_dida_red.png" alt="嘀嗒红色电波系列" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">24 Solar Terms</span>
+          <h3>二十四节气系列插画</h3>
+          <p>山西设计奖一等奖 · 以「时分」节令为创作灵感 · 诗意视觉表达</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal"><img src="images/47_24solar.png" alt="二十四节气插画" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/ci_p085.png" alt="节气作品细节" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block" style="margin-bottom:0;">
+        <div class="project-block-header reveal">
+          <span class="brand">Screen Print · Heat Transfer</span>
+          <h3>丝网印刷 &amp; 热转印工艺</h3>
+          <p>「向阳生长」衍生品 — 分色套色印刷 — RISO 多材质应用</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal"><img src="images/48_printing.png" alt="印刷工艺作品" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/ci_p089.png" alt="动画印刷效果" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/ci_p090.png" alt="RISO印刷作品" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK -->
+<div class="accordion-section" id="acc-book">
+  <div class="accordion-header" onclick="toggleAccordion('book')">
+    <div class="accordion-header-left">
+      <div class="section-label">Part D</div>
+      <h2>Book &amp; Font Design</h2>
+      <p>书籍 · 字体设计 · 家庭纪传 · 儿童绘本 · 字体创作</p>
+    </div>
+    <div class="accordion-icon">+</div>
+  </div>
+  <div class="accordion-body" id="body-book">
+    <div class="accordion-body-inner">
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">Family Biography</span>
+          <h3>《"我"印象里的她》— 奶奶的故事</h3>
+          <p>家庭纪传本书籍设计 · 插画与文字结合 · 入围 award</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card full reveal reveal-delay-1"><img src="images/bk_p092.png" alt="奶奶的故事" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-2"><img src="images/50_grandma_book.png" alt="书籍内页展示" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">Children's Picture Book</span>
+          <h3>《十二生肖职业大转变》</h3>
+          <p>7-10 岁儿童适读 · 拼贴装帧手法 · 明亮多彩配色 · 职业认知主题</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal"><img src="images/51_zodiac.png" alt="十二生肖绘本" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-1"><img src="images/bk_p094.png" alt="绘本内页展示" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block" style="margin-bottom:0;">
+        <div class="project-block-header reveal">
+          <span class="brand">Font Design</span>
+          <h3>雅线体字体设计</h3>
+          <p>《如梦令·常记溪亭日暮》— 从李清照词意出发，演绎柔美与力量并存的书体</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal"><img src="images/bk_p096.png" alt="字体设计细节" loading="lazy"></div>
+          <div class="img-card full reveal reveal-delay-1"><img src="images/52_rumeng_font.png" alt="如梦令字体完整展示" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER -->
+<div class="accordion-section" id="acc-other">
+  <div class="accordion-header" onclick="toggleAccordion('other')">
+    <div class="accordion-header-left">
+      <div class="section-label">Part E</div>
+      <h2>Other Design</h2>
+      <p>其他设计 · VI 识别 · C4D 渲染 · 手绘颜彩</p>
+    </div>
+    <div class="accordion-icon">+</div>
+  </div>
+  <div class="accordion-body" id="body-other">
+    <div class="accordion-body-inner">
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">VI · Healthcare</span>
+          <h3>「仰和医疗」VI 设计</h3>
+          <p>Logo 标准制图 · 标准色 · 标准字 · 名片及办公应用</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/20_vi_medical.png" alt="仰和医疗VI" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/21_vi_standards.png" alt="VI标准规范" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block">
+        <div class="project-block-header reveal">
+          <span class="brand">C4D · 3D Design</span>
+          <h3>C4D 几何造物与材质渲染</h3>
+          <p>几何场景搭建 · 纹理渲染 · 光影构图练习</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal reveal-delay-1"><img src="images/22_c4d.png" alt="C4D设计" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-2"><img src="images/23_c4d_works.png" alt="C4D作品" loading="lazy"></div>
+          <div class="img-card reveal reveal-delay-3"><img src="images/24_c4d_geom.png" alt="C4D几何" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="project-block" style="margin-bottom:0;">
+        <div class="project-block-header reveal">
+          <span class="brand">Hand-painted</span>
+          <h3>颜彩 · 手绘作品</h3>
+          <p>颜彩、水彩、水墨等混合画法练习</p>
+        </div>
+        <div class="img-grid">
+          <div class="img-card reveal"><img src="images/25_handpaint.png" alt="手绘作品" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="section-title reveal reveal-delay-1">Let's work<br>together</h2>
+    <div class="contact-content">
+      <div class="contact-info reveal reveal-delay-2">
+        <h3>Say hello</h3>
+        <p>想聊聊你的下一个项目？随时联系我。</p>
+        <div class="contact-links">
+          <a href="mailto:qinjing.design@email.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            qinjing.design@email.com
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-icon">◎</span>
+            @qinjing_design
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal reveal-delay-3" onsubmit="event.preventDefault();alert('Message sent! (demo)')">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Jing Qin · Visual Design Portfolio</p>
+</footer>
+
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <span id="lb-close">&times;</span>
+  <span id="lb-prev">&#10094;</span>
+  <span id="lb-next">&#10095;</span>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+// Nav hide/show
+var nav = document.getElementById('nav');
+var lastScroll = 0;
+window.addEventListener('scroll', function() {
+  var cs = window.pageYOffset;
+  if (cs > lastScroll && cs > 100) nav.classList.add('hidden');
+  else nav.classList.remove('hidden');
+  lastScroll = cs;
+});
+
+// Mobile nav
+var toggle = document.getElementById('navToggle');
+var links = document.getElementById('navLinks');
+toggle.addEventListener('click', function() {
+  toggle.classList.toggle('active');
+  links.classList.toggle('open');
+});
+function closeNav() {
+  toggle.classList.remove('active');
+  links.classList.remove('open');
+}
+
+// Spotlight
+document.addEventListener('mousemove', function(e) {
+  var s = document.getElementById('spotlight');
+  s.style.setProperty('--mx', e.clientX + 'px');
+  s.style.setProperty('--my', e.clientY + 'px');
+});
+
+// Accordion
+var currentOpen = null;
+
+function toggleAccordion(id) {
+  var body = document.getElementById('body-' + id);
+  var header = body.previousElementSibling;
+
+  if (currentOpen === id) {
+    // Close current
+    body.style.maxHeight = '0';
+    header.classList.remove('open');
+    currentOpen = null;
+    updateNavActive(null);
+    return;
+  }
+
+  // Close previous if any
+  if (currentOpen) {
+    var prevBody = document.getElementById('body-' + currentOpen);
+    var prevHeader = prevBody.previousElementSibling;
+    prevBody.style.maxHeight = '0';
+    prevHeader.classList.remove('open');
+  }
+
+  // Open new
+  body.style.maxHeight = body.scrollHeight + 'px';
+  header.classList.add('open');
+  currentOpen = id;
+  updateNavActive(id);
+
+  // Scroll to the section header
+  setTimeout(function() {
+  }, 100);
+}
+
+function updateNavActive(id) {
+  var navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(function(a) {
+    a.classList.remove('active');
+    if (a.textContent.toLowerCase().indexOf(id) > -1) {
+      a.classList.add('active');
+    }
+  });
+}
+
+function closeAll() {
+  if (currentOpen) {
+    var body = document.getElementById('body-' + currentOpen);
+    var header = body.previousElementSibling;
+    body.style.maxHeight = '0';
+    header.classList.remove('open');
+    currentOpen = null;
+    updateNavActive(null);
+  }
+}
+
+// Re-calculate max-height on window resize for open sections
+window.addEventListener('resize', function() {
+  if (currentOpen) {
+    var body = document.getElementById('body-' + currentOpen);
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+});
+
+// Reveal on scroll
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+// Lightbox
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lb-img');
+var lbClose = document.getElementById('lb-close');
+var lbPrev = document.getElementById('lb-prev');
+var lbNext = document.getElementById('lb-next');
+var lbImages = [];
+var lbIndex = 0;
+
+document.querySelectorAll('.img-card img').forEach(function(img) {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', function(e) {
+    e.stopPropagation();
+    // Gather all images in the same accordion body or same img-grid
+    var grid = this.closest('.img-grid');
+    lbImages = grid ? Array.from(grid.querySelectorAll('img')).map(function(im) { return im.getAttribute('src'); }) : [this.getAttribute('src')];
+    lbIndex = lbImages.indexOf(this.getAttribute('src'));
+    openLightbox(lbIndex);
+  });
+});
+
+function openLightbox(idx) {
+  lbIndex = idx;
+  lbImg.setAttribute('src', lbImages[idx]);
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  updateNavButtons();
+}
+
+function updateNavButtons() {
+  lbPrev.style.display = lbImages.length > 1 ? 'block' : 'none';
+  lbNext.style.display = lbImages.length > 1 ? 'block' : 'none';
+}
+
+function closeLightbox(e) {
+  if (e.target === lb || e.target === lbClose) {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+lbPrev.addEventListener('click', function(e) {
+  e.stopPropagation();
+  lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+  lbImg.setAttribute('src', lbImages[lbIndex]);
+});
+
+lbNext.addEventListener('click', function(e) {
+  e.stopPropagation();
+  lbIndex = (lbIndex + 1) % lbImages.length;
+  lbImg.setAttribute('src', lbImages[lbIndex]);
+});
+
+document.addEventListener('keydown', function(e) {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; lbImg.setAttribute('src', lbImages[lbIndex]); }
+  if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbImages.length; lbImg.setAttribute('src', lbImages[lbIndex]); }
+});
+
+// Annotations
+document.querySelectorAll('.img-card').forEach(function(card, idx) {
+  var imgSrc = card.querySelector('img').getAttribute('src');
+  var key = 'annot_' + imgSrc.replace(/[^a-zA-Z0-9_]/g, '_');
+  
+  var btn = document.createElement('button');
+  btn.className = 'annot-btn';
+  btn.innerHTML = '&#9998;';
+  btn.setAttribute('data-key', key);
+  btn.setAttribute('data-idx', idx);
+  card.appendChild(btn);
+  
+  var box = document.createElement('div');
+  box.className = 'annot-box';
+  var saved = localStorage.getItem(key);
+  box.innerHTML = '<textarea placeholder="Write a note…">' + (saved || '') + '</textarea><button class="annot-save">Save</button><button class="annot-del">Delete</button>';
+  card.appendChild(box);
+  
+  if (saved) btn.classList.add('has-note');
+  
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    // Close all other annotation boxes
+    document.querySelectorAll('.annot-box.open').forEach(function(b) { if (b !== box) b.classList.remove('open'); });
+    box.classList.toggle('open');
+    if (box.classList.contains('open')) box.querySelector('textarea').focus();
+  });
+  
+  box.querySelector('.annot-save').addEventListener('click', function() {
+    var val = box.querySelector('textarea').value.trim();
+    if (val) {
+      localStorage.setItem(key, val);
+      btn.classList.add('has-note');
+    } else {
+      localStorage.removeItem(key);
+      btn.classList.remove('has-note');
+    }
+    box.classList.remove('open');
+  });
+  
+  box.querySelector('.annot-del').addEventListener('click', function() {
+    localStorage.removeItem(key);
+    box.querySelector('textarea').value = '';
+    btn.classList.remove('has-note');
+    box.classList.remove('open');
+  });
+});
+
+// Click outside to close annotation
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.annot-box') && !e.target.closest('.annot-btn')) {
+    document.querySelectorAll('.annot-box.open').forEach(function(b) { b.classList.remove('open'); });
+  }
+});
+</script>
+
+
+</body>
+</html>
